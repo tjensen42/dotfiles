@@ -6,7 +6,7 @@ let
   };
 in
 {
-  flake.nixosModules.wsl =
+  flake.nixosModules.heatwave =
     { pkgs, ... }:
     {
       imports = [
@@ -16,7 +16,7 @@ in
         self.nixosModules.tools
       ];
 
-      networking.hostName = "wsl";
+      networking.hostName = "heatwave";
       vector.proxy-settings.enable = true;
 
       environment.systemPackages = with pkgs; [
