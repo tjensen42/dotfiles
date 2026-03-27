@@ -43,6 +43,8 @@
       };
 
       environment.systemPackages = with pkgs; [
+        wget
+        curl
         fzf
         btop
         eza
