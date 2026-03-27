@@ -35,6 +35,13 @@
         enableBashIntegration = true;
       };
 
+      programs.starship = {
+        enable = true;
+        settings = {
+          # add_newline = true;
+        };
+      };
+
       environment.systemPackages = with pkgs; [
         fzf
         btop
@@ -65,11 +72,9 @@
         unixtools.xxd
         bacon
         rusty-man
-        presenterm
         devenv
-        jjui
-        lazyjj
-        attic-client
+        # jjui
+        # lazyjj
         helix
         python3
         fishPlugins.bass

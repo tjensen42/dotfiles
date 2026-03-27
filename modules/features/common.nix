@@ -14,7 +14,7 @@
         uutils-coreutils-noprefix
       ];
 
-      environment.variables.EDITOR = "nvim";
+      environment.variables.EDITOR = "nano";
 
       # Allow unfree packages
       nixpkgs.config.allowUnfree = true;

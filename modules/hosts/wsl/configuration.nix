@@ -6,19 +6,17 @@ let
   };
 in
 {
-  flake.nixosModules.heatwave-pro =
+  flake.nixosModules.wsl =
     { pkgs, ... }:
     {
       imports = [
         "${nixpkgs-vector}/modules/vector/default.nix"
         self.nixosModules.common
         self.nixosModules.wsl
-        self.nixosModules.tmux
         self.nixosModules.tools
-        self.nixosModules.stylix
       ];
 
-      networking.hostName = "heatwave-pro";
+      networking.hostName = "wsl";
       vector.proxy-settings.enable = true;
 
       environment.systemPackages = with pkgs; [
@@ -40,9 +38,6 @@ in
             email = "tim.jensen@vector.com";
           };
         })
-        (self.packages.${pkgs.stdenv.hostPlatform.system}.neovim.wrap {
-          settings.config_directory = "/home/tjensen/.config/nvim";
-        })
       ];
 
       nix.settings = {
@@ -56,6 +51,8 @@ in
           "SSL_CERT_FILE=\"/etc/ssl/certs/ca-certificates.crt\""
         ];
       };
+
+      users.defaultUserShell = pkgs.fish;
 
       nixpkgs.hostPlatform = "x86_64-linux";
       virtualisation.docker.enable = true;
